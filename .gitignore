@@ -20,3 +20,6 @@ build/
 .DS_Store
 .vscode/
 .idea/
+
+backend/.secret_key
+backend/db.sqlite3
