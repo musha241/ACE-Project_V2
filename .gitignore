@@ -1,9 +1,22 @@
-__pycache__/
-*.pyc
-backend/db.sqlite3
-backend/.secret_key
-.env
-node_modules/
-frontend/dist/
+# Virtual Environments & Python
 .venv/
 venv/
+env/
+__pycache__/
+*.py[cod]
+
+# Node / Frontend
+node_modules/
+dist/
+build/
+.next/
+
+# Environment Variables & Secrets
+.env
+.env.local
+.env.*.local
+
+# macOS & IDE Files
+.DS_Store
+.vscode/
+.idea/
