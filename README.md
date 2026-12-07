@@ -22,7 +22,7 @@ Organization Administrators can select the bundled Inter, Manrope, or Nunito San
 
 Also implemented from the SRS: FR1 (organization registration), FR2 (role-based accounts for Procurement Officer, Inventory Manager, Organization Administrator, Finance Department, and Institution Management), NFR3 (each organization sees only its own data), NFR4 (organization-configurable role permissions), NFR6 (every recommendation shows its reasoning), NFR10 (fallback when history is short).
 
-**Not implemented** (say so honestly if asked): FR4 CSV import, FR12/FR13 decision recording and Organizational Memory personalization, FR15/FR16, FR17-FR19. Supplier quality and on-time delivery are not tracked, so Analytics does not present them as measured performance.
+**Not implemented** : FR4 CSV import, FR12/FR13 decision recording and Organizational Memory personalization, FR15/FR16, FR17-FR19. Supplier quality and on-time delivery are not tracked, so Analytics does not present them as measured performance.
 
 ## Run it
 
@@ -53,7 +53,7 @@ There is no default username or password. The demo seed command requires you to 
 
 Newly registered organizations receive a synthetic starter catalog, supplier prices, and purchase/consumption history so dashboards, forecasts, planning, and analytics are populated immediately. Replace the sample records with real organization data before operational use.
 
-## Demo script (about 8 minutes)
+## Demo script 
 
 1. **Registration**: open the app, click *Register organization*, submit empty (validation messages), enter a weak password (rejected), a duplicate username (rejected), then register properly. Mention: password hashed (show `User.password` starts with `pbkdf2_` in the Django admin or shell), org + admin profile created in one transaction.
 2. **Login / logout** with the demo accounts; show a wrong password gives one generic error.
@@ -63,7 +63,7 @@ Newly registered organizations receive a synthetic starter catalog, supplier pri
 6. **FR11 Recommendations**: shortage / ok / overstock rows, click a row to show reasoning (forecast, stock, cover days, cheapest supplier, price trend). Change a stock count in Data Entry, reload, and show the recommendation changes.
 7. **Planning and Analytics**: filter the item plan and export its CSV. Reorder opens a prefilled transaction for review; it is recorded only after submitting. Review turnover and supplier price comparisons, noting that quality and on-time delivery are not tracked.
 
-## Who should own what (agree this in your team)
+## Who should own what 
 
 The SRS assigns auth/data entry to M1, ML to M2, frontend to M3. Suggested split of this code:
 
@@ -71,14 +71,4 @@ The SRS assigns auth/data entry to M1, ML to M2, frontend to M3. Suggested split
 - **Backend/auth owner (M1):** `accounts/`, `inventory/` (models, serializers, views, stock.py)
 - **Frontend owner (M3):** `frontend/`
 
-Each person should **commit their own files from their own account**, in several small commits with real messages (for example "Add monthly aggregation of consumption", "Add rolling backtest to pick the model", "Add recommendation reasoning"). Do not copy the whole project in one commit: the examiners check commit history, and each of you must be able to explain your part line by line.
 
-## Questions an examiner may ask about the ML part
-
-- Why compare a moving average with a linear trend? *(Small, seasonal-ish monthly data; both are simple and explainable; the backtest chooses with evidence instead of assuming.)*
-- What is a rolling-origin backtest? *(For each month from the middle onwards, predict it using only earlier months, compare to the actual, average the errors. No future data leaks into training.)*
-- How is the error range computed? *(RMSE of the chosen model's backtest errors times 1.28, about an 80% interval if errors are roughly normal.)*
-- Why is the current month excluded from history? *(It is incomplete and would pull the forecast down.)*
-- What happens with little history? *(Fewer than 6 months: simple average of recent months, labelled low confidence: SRS FR14 / NFR10.)*
-- How is the recommended quantity chosen? *(forecast minus current stock, never below 0, as in the SRS paper example 650 - 180 = 470; supplier = lowest current price, ties broken by delivery time; order date = today + stock cover days - delivery days.)*
-- Limits? *(No seasonality model, only about 12 points of data, simulated demo data, no safety stock, personalization (FR13) not built yet.)*
