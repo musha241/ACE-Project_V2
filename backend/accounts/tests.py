@@ -72,6 +72,13 @@ class AuthTests(APITestCase):
         self.client.credentials(HTTP_AUTHORIZATION=f"Token {token}")
         self.assertEqual(self.client.get("/api/auth/me/").status_code, 200)
 
+    def test_cloudflare_quick_tunnel_hostname_is_accepted(self):
+        response = self.client.get(
+            "/api/auth/me/",
+            HTTP_HOST="random-tunnel-name.trycloudflare.com",
+        )
+        self.assertEqual(response.status_code, 401)
+
     def test_admin_can_add_staff_only_in_own_org(self):
         token = self.register().data["token"]
         self.client.credentials(HTTP_AUTHORIZATION=f"Token {token}")

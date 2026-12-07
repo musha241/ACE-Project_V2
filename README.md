@@ -45,6 +45,8 @@ cd frontend
 npm install
 npm run dev                                              
 
+Vite and Django allow Cloudflare Quick Tunnel hostnames under `.trycloudflare.com`, so randomized tunnel URLs work without config edits. Run `cloudflared tunnel --url http://localhost:5173` to expose the frontend; its `/api` requests are proxied to Django on port 8000. For a named tunnel using a different custom hostname, include it in both `VITE_ALLOWED_HOSTS` and `DJANGO_ALLOWED_HOSTS` (comma-separated if multiple) and restart the dev servers. Keep this setup limited to local development; do not use Vite's `allowedHosts: true`.
+
 No password is stored in the code. `SECRET_KEY` is read from `DJANGO_SECRET_KEY`, or generated once into `backend/.secret_key` (git-ignored). Passwords are saved as PBKDF2 hashes.
 
 There is no default username or password. The demo seed command requires you to choose both; the seeded Inventory Manager account also requires its own password.
