@@ -335,8 +335,8 @@ This project is configured for local development. Before any real deployment: tu
 
 | Name | Responsibility |
 |---|---|
-| _ Md Asif Raihan_ | Backend API, database schema, authentication, spend tracking, system integration |
+| _Md Asif Raihan_ | Backend API, database schema, authentication, spend tracking, system integration |
 | _Md Abu Musha Rony_ | Machine learning: forecasting, recommendations, analytics services |
 | _Md Mostahid Islam Riad_ | Frontend: React interface |
 
-Course: SE331 Capstone, Team ACE.
+ Team ACE.
